@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="login-styles.css">
+  <script>
+    function loginUser() {
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      // Check if fields are filled
+      if (email === "" || password === "") {
+        alert("Please fill in all fields");
+        return false;
+      }
+
+      // Retrieve stored credentials
+      const storedEmail = localStorage.getItem("userEmail");
+      const storedPassword = localStorage.getItem("userPassword");
+
+      // If no signup has been done
+      if (!storedEmail || !storedPassword) {
+        alert("You must signup first!");
+        window.location.href = "signup.html";
+        return false;
+      }
+
+      // Check credentials
+      if (email === storedEmail && password === storedPassword) {
+        alert("Login successful!");
+        window.location.href = "index.html";  // redirect to main page
+      } else {
+        alert("Invalid credentials. Please try again.");
+      }
+
+      return false; // prevent default form submission
+    }
+  </script>
+</head>
+
+<body>
+
+  <!-- BRAND TITLE -->
+  <div class="header-left">Homestay & Tourism Platform</div>
+
+  <!-- HOME BUTTON -->
+  <a href="index.html" class="top-right-home">Home</a>
+
+  <!-- LOGIN FORM -->
+  <form class="login-container" onsubmit="return loginUser()">
+    <h2>Welcome Back</h2>
+    <p>Log in to your homestay account</p>
+
+    <div class="input-group">
+      <label>Email Address</label>
+      <input type="email" id="email" required />
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" id="password" required />
+    </div>
+
+    <button class="login-btn" type="submit">Login</button>
+
+    <p class="signup-text">
+      Don’t have an account? <a href="signup.html">Sign up</a>
+    </p>
+  </form>
+
+</body>
+</html>

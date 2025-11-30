@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book Tickets</title>
+  <link rel="stylesheet" href="booktickets-styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-left">Homestay & Tourism Platform</div>
+    <div class="header-right">
+      <a href="index.html" class="header-btn">Home</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <h2>🎟 Book Your Tickets</h2>
+    <form class="ticket-form" action="search-results.html" method="GET">
+
+      <div class="form-group">
+        <input list="destinations" id="destination" name="destination" placeholder="Enter destination" required>
+        <label for="destination">Where are you going?</label>
+        <datalist id="destinations">
+          <option value="Taj Mahal, Agra">
+          <option value="Jaipur, Rajasthan">
+          <option value="Goa Beaches">
+          <option value="Manali, Himachal Pradesh">
+          <option value="Kerala Backwaters">
+          <option value="Varanasi, Uttar Pradesh">
+        </datalist>
+      </div>
+
+      <div class="form-group">
+        <input type="date" id="travel-date" name="travel-date" required>
+        <label for="travel-date">Travel Date</label>
+      </div>
+
+      <div class="form-group">
+        <input type="date" id="return-date" name="return-date" required>
+        <label for="return-date">Return Date</label>
+      </div>
+
+      <div class="form-group">
+        <select id="travel-mode" name="travel-mode" required>
+          <option value="" disabled selected>Select an option</option>
+          <option value="flight">✈️ Flight</option>
+          <option value="train">🚆 Train</option>
+          <option value="bus">🚌 Bus</option>
+          <option value="car">🚗 Car</option>
+        </select>
+        <label for="travel-mode">How do you want to travel?</label>
+      </div>
+
+      <div class="form-group">
+        <select id="travel-class" name="travel-class">
+          <option value="" disabled selected>Select class</option>
+          <option value="economy">Economy</option>
+          <option value="business">Business</option>
+          <option value="first">First Class</option>
+        </select>
+        <label for="travel-class">Travel Class</label>
+      </div>
+
+      <div class="form-group">
+        <input type="number" id="passengers" name="passengers" min="1" max="10" value="1" required>
+        <label for="passengers">Number of Passengers</label>
+      </div>
+
+      <button type="submit">Search Tickets</button>
+    </form>
+  </div>
+</body>
+</html>

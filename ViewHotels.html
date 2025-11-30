@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Search Hotels</title>
+  <link rel="stylesheet" href="Hotels-styles.css" />
+</head>
+<body>
+
+  <h1>Find Hotels Nearby</h1>
+
+  <!-- Hotel Search Form -->
+  <form id="hotelForm">
+    <label>Destination:</label>
+    <input type="text" id="location" placeholder="Enter location" required>
+
+    <label>From Date:</label>
+    <input type="date" id="from-date" required>
+
+    <label>To Date:</label>
+    <input type="date" id="to-date" required>
+
+    <button type="submit">Search Hotels</button>
+  </form>
+
+  <!-- Results Area -->
+  <div id="hotelResults"></div>
+
+  <script>
+    document.getElementById('hotelForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const location = document.getElementById('location').value;
+      const fromDate = document.getElementById('from-date').value;
+      const toDate = document.getElementById('to-date').value;
+      const resultsContainer = document.getElementById('hotelResults');
+
+      // Example hotel data
+      const hotels = [
+        { name: 'Seaside Hotel', address: `${location} Beachfront`, price: '$120/night' },
+        { name: 'Mountain View Lodge', address: `${location} Hills`, price: '$95/night' },
+        { name: 'City Center Inn', address: `${location} Downtown`, price: '$105/night' }
+      ];
+
+      // Clear old results
+      resultsContainer.innerHTML = `<h2>Hotels in ${location} (${fromDate} to ${toDate})</h2>`;
+
+      // Display new results
+      hotels.forEach(hotel => {
+        const div = document.createElement('div');
+        div.innerHTML = `
+          <strong>${hotel.name}</strong><br>
+          ${hotel.address}<br>
+          ${hotel.price}
+        `;
+        resultsContainer.appendChild(div);
+      });
+    });
+  </script>
+
+</body>
+</html>

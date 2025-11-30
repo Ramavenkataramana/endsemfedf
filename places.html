@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Places Nearby</title>
+  <link rel="stylesheet" href="places-styles.css"> <!-- optional -->
+</head>
+<body>
+
+  <h1>Find Nearby Tourist Places</h1>
+
+  <form id="placesForm">
+    <label>Where do you want to go?</label>
+    <input type="text" id="locationInput" placeholder="Enter a city or location" required>
+
+    <button type="submit">Show Nearby Places</button>
+  </form>
+
+  <div id="results"></div>
+
+  <script>
+    document.getElementById('placesForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const place = document.getElementById('locationInput').value;
+      const results = document.getElementById('results');
+
+      // Nearby places sample data
+      const nearbyPlaces = [
+        { name: "Famous Museum", desc: "A great place with cultural heritage" },
+        { name: "City Park", desc: "Green space perfect for relaxing" },
+        { name: "Historic Fort", desc: "An old fort with beautiful architecture" },
+        { name: "Local Market", desc: "Perfect for shopping local items" },
+        { name: "Scenic Lake", desc: "Peaceful lake with boating" }
+      ];
+
+      // Clear old results
+      results.innerHTML = `<h2>Places near ${place}</h2>`;
+
+      // Show nearby places
+      nearbyPlaces.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "place-card";
+        div.innerHTML = `
+          <strong>${p.name}</strong><br>
+          <small>${p.desc}</small><br><br>
+        `;
+        results.appendChild(div);
+      });
+    });
+  </script>
+
+</body>
+</html>

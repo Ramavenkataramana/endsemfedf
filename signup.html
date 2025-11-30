@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="login-styles.css">
+  <script>
+    function signupUser() {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (name === "" || email === "" || password === "") {
+        alert("Please fill in all fields");
+        return false;
+      }
+
+      // Save credentials in localStorage
+      localStorage.setItem("userName", name);
+      localStorage.setItem("userEmail", email);
+      localStorage.setItem("userPassword", password);
+
+      alert("Signup successful! You can now login.");
+      window.location.href = "login.html";  // redirect to login page
+      return false; // prevent form submission
+    }
+  </script>
+</head>
+
+<body>
+
+  <!-- BRAND TITLE (TOP-LEFT) -->
+  <div class="brand-title">Homestay and Tourism Platform</div>
+
+  <!-- HOME BUTTON -->
+  <a href="index.html" class="top-right-home">Home</a>
+
+  <!-- SIGNUP FORM -->
+  <form class="signup-container" onsubmit="return signupUser()">
+    <h2>Create Account</h2>
+    <p>Sign up to get started with your homestay account</p>
+
+    <div class="input-group">
+      <label>Full Name</label>
+      <input type="text" id="name" required />
+    </div>
+
+    <div class="input-group">
+      <label>Email Address</label>
+      <input type="email" id="email" required />
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" id="password" required />
+    </div>
+
+    <button type="submit" class="signup-btn">Sign Up</button>
+
+    <p class="login-text">
+      Already have an account? <a href="login.html">Log in</a>
+    </p>
+  </form>
+
+</body>
+</html>

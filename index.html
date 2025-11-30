@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Homestay & Tourism Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div id="weatherBox"></div>
+    <div class="header-left">Homestay & Tourism Platform</div>
+    <div class="header-right">
+      <a href="login.html" class="login">Login</a>
+      <a href="signup.html" class="signup">Sign Up</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+  <div class="hero-content">
+    <h1>Discover Your Next Adventure</h1>
+    <p>Book tickets, find nearby hotels, and explore amazing places effortlessly.</p>
+    <button onclick="document.querySelector('.services-section').scrollIntoView({ behavior: 'smooth' })">
+      Explore Now
+    </button>
+  </div>
+</section>
+
+
+  <!-- SERVICES SECTION -->
+  <section class="services-section">
+    <h2>Our Services</h2>
+    <div class="services">
+      <div class="service-card">
+        <h3>🎟 Book Tickets</h3>
+        <p>Find and book tickets for tours, attractions, and events effortlessly.</p>
+        <a href="book-tickets.html">Book Now</a>
+      </div>
+
+      <div class="service-card">
+        <h3>🏨 Nearby Hotels</h3>
+        <p>Explore top-rated hotels near your destination to stay comfortably.</p>
+        <a href="ViewHotels.html">View Hotels</a>
+      </div>
+
+      <div class="service-card">
+        <h3>📍 Places Nearby</h3>
+        <p>Discover exciting places to visit and make your travel memorable.</p>
+        <a href="places.html" class="btn">Explore</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section class="about-section">
+    <h2>About Homestay & Tourism Platform</h2>
+    <p>Welcome to our platform, your one-stop destination for planning the perfect trip. We connect travelers with homestays, hotels, and attractions, providing seamless booking and exploration options. Whether you want to book tickets, find comfortable stays, or discover hidden gems nearby, our platform ensures a smooth and enjoyable experience for all your travel needs.</p>
+    <p>Our mission is to make travel planning simple and convenient while offering personalized recommendations to suit your preferences. Explore destinations, check availability, and book everything in one place with confidence and ease.</p>
+  </section>
+  <script>
+async function getWeather(city) {
+  const apiKey = 'cd2d5141c5719e7395fb5d2c65595f04';  // Replace with your OpenWeatherMap API key
+  const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error('City not found');
+    const data = await response.json();
+
+    return {
+      temp: data.main.temp,
+      description: data.weather[0].description,
+      icon: data.weather[0].icon
+    };
+  } catch (error) {
+    console.error(error);
+    return null;
+  }
+}
+
+// Display weather for a specific city
+getWeather('New York, US').then(weather => {
+  if (weather) {
+    document.getElementById('weatherBox').innerHTML = `
+      <div class="weather-widget">
+        <img src="https://openweathermap.org/img/wn/${weather.icon}@2x.png" alt="weather icon" />
+        <div>
+          <p>${weather.temp}°C</p>
+          <p>${weather.description}</p>
+        </div>
+      </div>
+    `;
+  } else {
+    document.getElementById('weatherBox').innerText = 'Weather info not available';
+  }
+});
+</script>
+
+
+</body>
+</html>
